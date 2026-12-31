@@ -1,0 +1,15 @@
+# Roofing Storm Intake & Voicemail Preset
+
+## Greeting (Spoken ~30s @ 145 WPM)
+Thanks for calling {{COMPANY}}. Our office is closed — regular hours are {{HOURS}}.
+If a tree has fallen into the structure or you see downed power lines, stay clear and call 911 first. Do not climb onto a wet or storm-damaged roof.
+For active interior leaks needing emergency tarping, press 1.
+For storm inspections or roof estimates, press 2 to leave your name, ZIP code, and callback number.
+
+## Escalation Matrix
+- **P0 (Immediate / 0 min SLA)**: Downed power line on roof, tree through structure, sagging truss -> Stay clear, call 911.
+- **P1 (Urgent / 30 min SLA)**: Active rainwater pouring inside, stripped decking, exposed skylight -> Capture address, leak room, sagging-ceiling check, disclose {{AFTER_HOURS_FEE}} tarp fee if applicable, SMS emergency crew.
+- **P2 (Next Day / 720 min SLA)**: Missing shingles with no leak, hail inspection, gutter quote -> Morning inspector callback.
+
+## Minimum Intake Fields (P1)
+caller_name, callback_number, property_address, active_water_entry
