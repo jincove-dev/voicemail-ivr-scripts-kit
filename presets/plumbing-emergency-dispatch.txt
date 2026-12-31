@@ -1,0 +1,15 @@
+# Plumbing Emergency Dispatch & Voicemail Preset
+
+## Greeting (Spoken ~30s @ 145 WPM)
+You have reached {{COMPANY}} after hours. Office hours are {{HOURS}}.
+If you smell gas near a water heater or see sparking near water, leave the area and call 911 immediately.
+For an active burst pipe, flooding, or sewage backup, press 1 for our emergency plumber and locate your main shutoff valve.
+For slow drains or quotes, press 2 and leave your name, number, and ZIP code.
+
+## Escalation Matrix
+- **P0 (Immediate / 0 min SLA)**: Gas odor near water heater, water on live electrical panel -> Do not touch wet panels, evacuate if gas, call 911.
+- **P1 (Urgent / 15 min SLA)**: Burst pipe, stuck shutoff valve, sewage backup, flooding tank -> Ask if main shutoff is closed, disclose {{AFTER_HOURS_FEE}} fee, alert on-call plumber via SMS + voice.
+- **P2 (Next Day / 720 min SLA)**: Slow drain, running toilet, faucet drip, remodel estimate -> Next-day callback queue.
+
+## Minimum Intake Fields (P1)
+caller_name, callback_number, service_address, main_shutoff_status, fee_acknowledged
