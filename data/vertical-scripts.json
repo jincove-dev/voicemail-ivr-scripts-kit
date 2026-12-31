@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "spokenRateWpm": 145,
+  "maxGreetingSeconds": 35,
+  "verticals": [
+    {
+      "slug": "hvac",
+      "name": "HVAC & Mechanical",
+      "intentTags": ["no-heat", "no-cool", "gas-odor", "co-alarm", "maintenance", "quote"],
+      "complianceTags": ["life-safety-911", "gas-utility-redirect", "after-hours-fee-disclosure"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "Thanks for calling {{COMPANY}}. Our office is closed right now — normal hours are {{HOURS}}. If you smell gas or your carbon monoxide alarm is sounding, hang up, leave the building, and call 911 or your gas utility immediately. For no heat in freezing weather or an urgent AC outage, press 1 for on-call dispatch. For routine tune-ups or quotes, press 2 to leave your name, ZIP code, and callback number.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Emergency Dispatch (No Heat / No Cool)", "tier": "P1", "action": "warm_transfer_or_sms_oncall" },
+        { "digit": "2", "label": "Service Appointment or Quote Request", "tier": "P2", "action": "voicemail_ticket_next_day" },
+        { "digit": "3", "label": "Billing or Existing Membership", "tier": "P2", "action": "voicemail_office_queue" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["gas smell", "hissing gas line", "carbon monoxide alarm", "electrical smoke from furnace"],
+          "action": "Immediate caller disconnect instruction: evacuate, call 911, then contact local gas utility.",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["no heat below 45F", "no cooling above 90F with elderly/infant", "active condensate ceiling leak", "frozen pipe near air handler"],
+          "action": "Collect name, street address, callback number, system type (furnace/heat pump/AC), disclose {{AFTER_HOURS_FEE}} dispatch fee, and SMS + warm-transfer on-call tech.",
+          "slaMinutes": 15
+        },
+        "P2": {
+          "triggers": ["annual tune-up", "filter subscription", "replacement estimate", "thermostat question", "invoice inquiry"],
+          "action": "Capture caller name, callback number, ZIP code, and preferred morning/afternoon window for next business day.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["caller_name", "callback_number", "service_address", "issue_summary", "fee_acknowledged"],
+      "forbiddenCollectionFields": ["full_ssn", "raw_card_cvv"]
+    },
+    {
+      "slug": "plumbing",
+      "name": "Plumbing & Drain",
+      "intentTags": ["burst-pipe", "sewage-backup", "water-heater", "drain-clog", "leak-repair", "quote"],
+      "complianceTags": ["life-safety-911", "shutoff-guidance", "after-hours-fee-disclosure"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "You have reached {{COMPANY}} after hours. Office hours are {{HOURS}}. If you smell gas near a water heater or see sparking near water, leave the area and call 911 immediately. For an active burst pipe, flooding, or sewage backup, press 1 for our emergency plumber and locate your main shutoff valve. For slow drains or quotes, press 2 and leave your name, number, and ZIP code.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Active Leak, Flooding, or Sewage Backup", "tier": "P1", "action": "warm_transfer_or_sms_oncall" },
+        { "digit": "2", "label": "Non-Urgent Repair or Estimate", "tier": "P2", "action": "voicemail_ticket_next_day" },
+        { "digit": "3", "label": "Commercial Accounts or Invoices", "tier": "P2", "action": "voicemail_office_queue" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["gas odor near water heater", "water contacting live electrical panel", "structural ceiling collapse from water"],
+          "action": "Instruct caller not to touch wet electrical gear, evacuate if gas is present, and call 911 immediately.",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["burst supply pipe", "uncontrollable shutoff valve", "raw sewage backup", "no water to entire home", "flooding water heater tank"],
+          "action": "Prompt caller to shut main valve if safe, collect address, phone, leak location, disclose {{AFTER_HOURS_FEE}} emergency dispatch fee, and alert on-call tech via SMS + voice.",
+          "slaMinutes": 15
+        },
+        "P2": {
+          "triggers": ["slow sink drain", "running toilet", "faucet drip", "water softener quote", "remodel rough-in"],
+          "action": "Log name, callback number, address, and issue description for morning scheduler callback.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["caller_name", "callback_number", "service_address", "main_shutoff_status", "fee_acknowledged"],
+      "forbiddenCollectionFields": ["full_ssn", "raw_card_cvv"]
+    },
+    {
+      "slug": "roofing",
+      "name": "Roofing & Storm Restoration",
+      "intentTags": ["active-leak", "storm-damage", "missing-shingles", "tarp-request", "insurance-inspection", "quote"],
+      "complianceTags": ["life-safety-911", "no-ladder-warning"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "Thanks for calling {{COMPANY}}. Our office is closed — regular hours are {{HOURS}}. If a tree has fallen into the structure or you see downed power lines, stay clear and call 911 first. Do not climb onto a wet or storm-damaged roof. For active interior leaks needing emergency tarping, press 1. For storm inspections or roof estimates, press 2 to leave your name, ZIP code, and callback number.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Active Roof Leak / Emergency Tarping", "tier": "P1", "action": "sms_oncall_and_callback" },
+        { "digit": "2", "label": "Inspection, Hail Claim, or Quote", "tier": "P2", "action": "voicemail_ticket_next_day" },
+        { "digit": "3", "label": "Active Job Crew Schedule", "tier": "P2", "action": "voicemail_project_manager" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["downed power line on roof", "tree through living space", "collapsed ceiling truss"],
+          "action": "Tell caller to stay out of affected rooms, do not touch metal gutters near lines, and call 911.",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["active rainwater pouring inside", "wind-stripped roof deck", "exposed skylight during storm"],
+          "action": "Capture address, phone, leak room, whether ceiling is sagging, note tarp fee {{AFTER_HOURS_FEE}} if applicable, and notify emergency crew via SMS.",
+          "slaMinutes": 30
+        },
+        "P2": {
+          "triggers": ["missing shingles without leak", "hail inspection", "gutter replacement", "insurance paperwork question"],
+          "action": "Record name, phone, ZIP code, roof age if known, and schedule next-day inspector call.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["caller_name", "callback_number", "property_address", "active_water_entry"],
+      "forbiddenCollectionFields": ["full_ssn", "insurance_portal_password", "raw_card_cvv"]
+    },
+    {
+      "slug": "dental",
+      "name": "Dental & Medical Clinic",
+      "intentTags": ["tooth-pain", "knocked-out-tooth", "swelling", "booking", "reschedule", "insurance"],
+      "complianceTags": ["life-safety-911", "hipaa-minimum-necessary", "no-phi-over-sms"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "Thank you for calling {{COMPANY}}. Our office is currently closed — hours are {{HOURS}}. If you have facial swelling affecting breathing or swallowing, severe uncontrolled bleeding, or head trauma, hang up and call 911 or go to the nearest ER. Please do not leave detailed medical history on voicemail. Press 1 for urgent dental pain after hours, or press 2 for scheduling, refills, and billing callbacks.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Urgent Dental Pain or Broken Tooth", "tier": "P1", "action": "oncall_dentist_callback_minimal_intake" },
+        { "digit": "2", "label": "Appointments, Reschedules, or New Patients", "tier": "P2", "action": "voicemail_front_desk_next_day" },
+        { "digit": "3", "label": "Billing & Insurance Questions", "tier": "P2", "action": "voicemail_billing_queue" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["airway swelling", "difficulty swallowing or breathing", "uncontrolled bleeding", "jaw fracture or head trauma"],
+          "action": "Direct caller immediately to 911 or nearest hospital emergency department. Do not delay for clinic callback.",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["knocked-out permanent tooth", "severe throbbing pain", "localized gum abscess without airway risk", "lost temporary crown causing sharp pain"],
+          "action": "HIPAA minimum-necessary intake ONLY: caller name, callback number, existing-patient yes/no, and one-line symptom tag. Notify on-call dentist without sending detailed PHI over standard SMS.",
+          "slaMinutes": 30
+        },
+        "P2": {
+          "triggers": ["cleaning appointment", "reschedule", "whitening inquiry", "insurance verification", "x-ray transfer"],
+          "action": "Collect name, callback number, and preferred morning/afternoon day for front-desk follow-up.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["caller_name", "callback_number", "existing_patient_flag"],
+      "forbiddenCollectionFields": ["full_ssn", "full_medical_history", "insurance_member_id_on_voicemail", "raw_card_cvv"]
+    },
+    {
+      "slug": "property-management",
+      "name": "Property Management & HOA",
+      "intentTags": ["flood", "no-heat", "lockout", "gas-smell", "maintenance", "leasing"],
+      "complianceTags": ["life-safety-911", "tenant-verification", "lockout-policy"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "You have reached {{COMPANY}} after hours. Office hours are {{HOURS}}. For fire, gas odors, carbon monoxide alarms, or immediate safety threats, hang up and call 911 right now. Press 1 for emergency maintenance only, including flooding, sewage backup, or no heat below 50 degrees. Press 2 for routine maintenance, lockouts, or leasing inquiries — we will respond the next business day.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Emergency Maintenance (Flood / Heat / Sewage)", "tier": "P1", "action": "oncall_maintenance_dispatch" },
+        { "digit": "2", "label": "Routine Maintenance Request", "tier": "P2", "action": "portal_link_or_voicemail_ticket" },
+        { "digit": "3", "label": "Lockout Policy Info / Leasing Inquiries", "tier": "P2", "action": "automated_policy_and_next_day_callback" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["fire or smoke", "gas smell", "carbon monoxide alarm", "active break-in or violence", "downed power line"],
+          "action": "Instruct resident to evacuate immediately and call 911. Log timestamp after resident confirms safety.",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["active flooding or burst pipe", "sewage backup inside unit", "no heat below 50F", "refrigerator failure with spoiled food risk", "broken exterior unit door lock"],
+          "action": "Collect building name, unit number, resident name, callback phone, permission-to-enter status, and dispatch on-call maintenance tech.",
+          "slaMinutes": 20
+        },
+        "P2": {
+          "triggers": ["interior lockout non-emergency", "dripping faucet", "appliance knob", "parking dispute", "tour or leasing question"],
+          "action": "Send routine ticket confirmation or inform lockout fee {{AFTER_HOURS_FEE}} / locksmith self-pay policy; queue for next morning.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["resident_name", "callback_number", "property_unit", "issue_category", "permission_to_enter"],
+      "forbiddenCollectionFields": ["full_ssn", "bank_routing_number", "raw_card_cvv"]
+    },
+    {
+      "slug": "electrician",
+      "name": "Electrical Contractor",
+      "intentTags": ["burning-smell", "sparks", "panel-buzzing", "partial-outage", "ev-charger", "quote"],
+      "complianceTags": ["life-safety-911", "panel-touch-warning", "after-hours-fee-disclosure"],
+      "requiresSafetyDisclaimer": true,
+      "greeting": "Thanks for calling {{COMPANY}}. Our office is closed — normal hours are {{HOURS}}. If you see flames, active sparks, or smell burning plastic from an outlet or breaker panel, stay back, exit safely, and call 911 immediately. For urgent power outages affecting half your home or critical medical equipment, press 1 for on-call dispatch. For panel upgrades, EV chargers, or quotes, press 2.",
+      "ivrMenu": [
+        { "digit": "1", "label": "Urgent Power Outage or Hazard Assessment", "tier": "P1", "action": "warm_transfer_or_sms_oncall" },
+        { "digit": "2", "label": "EV Charger, Lighting, or Panel Quote", "tier": "P2", "action": "voicemail_ticket_next_day" },
+        { "digit": "3", "label": "Permits, Inspections, or Billing", "tier": "P2", "action": "voicemail_office_queue" }
+      ],
+      "escalationMatrix": {
+        "P0": {
+          "triggers": ["burning plastic smell at panel", "visible flames or smoke", "live arcing sparks", "downed service drop", "shocked person"],
+          "action": "Tell caller NOT to touch the breaker panel or wet surfaces, evacuate immediately, and call 911 (then utility for downed lines).",
+          "slaMinutes": 0
+        },
+        "P1": {
+          "triggers": ["half-home power loss", "main breaker tripping repeatedly", "hot outlet", "medical device backup power risk", "storm-damaged meter base"],
+          "action": "Verify caller is safe, gather name, phone, address, panel access, disclose {{AFTER_HOURS_FEE}} dispatch fee, and SMS + transfer to on-call electrician.",
+          "slaMinutes": 15
+        },
+        "P2": {
+          "triggers": ["EV charger installation", "recessed lighting quote", "ceiling fan install", "panel upgrade estimate", "GFCI nuisance trip in garage"],
+          "action": "Record name, callback number, ZIP code, and scope for next business day estimator call.",
+          "slaMinutes": 720
+        }
+      },
+      "requiredIntakeFields": ["caller_name", "callback_number", "service_address", "panel_accessible", "fee_acknowledged"],
+      "forbiddenCollectionFields": ["full_ssn", "raw_card_cvv"]
+    }
+  ]
+}
