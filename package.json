@@ -1,0 +1,30 @@
+{
+  "name": "voicemail-ivr-scripts-kit",
+  "version": "1.0.0",
+  "description": "Structured after-hours voicemail scripts, IVR phone trees, and 3-tier emergency escalation guardrails for US local service SMBs — with a zero-dependency Node 18+ validator and renderer CLI.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ivr-kit": "./scripts/ivr-kit.mjs"
+  },
+  "scripts": {
+    "check": "node ./scripts/ivr-kit.mjs validate",
+    "test": "node ./test/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ivr",
+    "voicemail",
+    "phone-tree",
+    "escalation-matrix",
+    "after-hours",
+    "ai-receptionist",
+    "hvac",
+    "plumbing",
+    "dental",
+    "property-management"
+  ],
+  "homepage": "https://cove1.com/tools/voicemail-greeting-generator"
+}
