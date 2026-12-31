@@ -1,0 +1,15 @@
+# Electrical Hazard Triage & Voicemail Preset
+
+## Greeting (Spoken ~30s @ 145 WPM)
+Thanks for calling {{COMPANY}}. Our office is closed — normal hours are {{HOURS}}.
+If you see flames, active sparks, or smell burning plastic from an outlet or breaker panel, stay back, exit safely, and call 911 immediately.
+For urgent power outages affecting half your home or critical medical equipment, press 1 for on-call dispatch.
+For panel upgrades, EV chargers, or quotes, press 2.
+
+## Escalation Matrix
+- **P0 (Immediate / 0 min SLA)**: Burning plastic odor at panel, smoke/flames, active arcing, downed service drop, shock injury -> Do NOT touch panel, evacuate, call 911.
+- **P1 (Urgent / 15 min SLA)**: Half-home outage, repeatedly tripping main breaker, hot outlet, medical device backup risk -> Disclose {{AFTER_HOURS_FEE}} fee, verify caller safety, SMS & warm-transfer on-call electrician.
+- **P2 (Next Day / 720 min SLA)**: EV charger install, lighting/fan quotes, panel upgrade estimate -> Estimator callback next business day.
+
+## Minimum Intake Fields (P1)
+caller_name, callback_number, service_address, panel_accessible, fee_acknowledged
