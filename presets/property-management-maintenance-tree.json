@@ -1,0 +1,38 @@
+{
+  "preset": "property-management-maintenance-tree",
+  "companyPlaceholder": "{{COMPANY}}",
+  "hoursPlaceholder": "{{HOURS}}",
+  "safetyBanner": "For fire, gas odors, carbon monoxide alarms, or immediate safety threats, hang up and call 911 immediately.",
+  "menu": [
+    {
+      "digit": "1",
+      "label": "Emergency Maintenance",
+      "tier": "P1",
+      "qualifiers": [
+        "Active flooding or burst pipe",
+        "Raw sewage backup inside unit",
+        "No heat when exterior temp is below 50F",
+        "Unsecured exterior entry door or window"
+      ],
+      "slaMinutes": 20,
+      "route": "oncall_maintenance_dispatch",
+      "intakeFields": ["resident_name", "callback_number", "property_unit", "issue_category", "permission_to_enter"]
+    },
+    {
+      "digit": "2",
+      "label": "Routine Maintenance Request",
+      "tier": "P2",
+      "qualifiers": ["Dripping faucet", "Appliance cosmetic issue", "Interior door hinge", "Light bulb"],
+      "slaMinutes": 720,
+      "route": "portal_link_or_voicemail_ticket"
+    },
+    {
+      "digit": "3",
+      "label": "Lockout Policy & Leasing Inquiries",
+      "tier": "P2",
+      "lockoutNote": "After-hours interior lockouts follow self-pay locksmith policy or {{AFTER_HOURS_FEE}} dispatch fee.",
+      "slaMinutes": 720,
+      "route": "automated_policy_and_next_day_callback"
+    }
+  ]
+}
