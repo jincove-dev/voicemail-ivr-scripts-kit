@@ -1,0 +1,15 @@
+# HVAC After-Hours Triage & Voicemail Preset
+
+## Greeting (Spoken ~29s @ 145 WPM)
+Thanks for calling {{COMPANY}}. Our office is closed right now — normal hours are {{HOURS}}.
+If you smell gas or your carbon monoxide alarm is sounding, hang up, leave the building, and call 911 or your gas utility immediately.
+For no heat in freezing weather or an urgent AC outage, press 1 for on-call dispatch.
+For routine tune-ups or quotes, press 2 to leave your name, ZIP code, and callback number.
+
+## Escalation Matrix
+- **P0 (Immediate / 0 min SLA)**: Gas odor, hissing line, CO alarm, smoke from furnace -> Evacuate + call 911 + utility.
+- **P1 (Urgent / 15 min SLA)**: No heat <45F, no cooling >90F with vulnerable occupant, ceiling condensate leak -> Disclose {{AFTER_HOURS_FEE}} fee, collect address + callback + system type, SMS & warm-transfer on-call tech.
+- **P2 (Next Day / 720 min SLA)**: Annual tune-up, filter club, replacement quote, billing -> Queue for morning scheduler.
+
+## Minimum Intake Fields (P1)
+caller_name, callback_number, service_address, issue_summary, fee_acknowledged
