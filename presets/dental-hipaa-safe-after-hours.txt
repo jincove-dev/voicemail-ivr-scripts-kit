@@ -1,0 +1,15 @@
+# Dental HIPAA-Safe After-Hours Voicemail Preset
+
+## Greeting (Spoken ~31s @ 145 WPM)
+Thank you for calling {{COMPANY}}. Our office is currently closed — hours are {{HOURS}}.
+If you have facial swelling affecting breathing or swallowing, severe uncontrolled bleeding, or head trauma, hang up and call 911 or go to the nearest ER.
+Please do not leave detailed medical history on voicemail.
+Press 1 for urgent dental pain after hours, or press 2 for scheduling, refills, and billing callbacks.
+
+## Escalation Matrix
+- **P0 (Immediate / 0 min SLA)**: Airway swelling, trouble swallowing/breathing, uncontrolled bleeding, jaw/head trauma -> Direct immediately to 911 or nearest ER.
+- **P1 (Urgent / 30 min SLA)**: Knocked-out permanent tooth, severe pain, localized gum swelling (no airway risk) -> Minimum-necessary intake ONLY (name, phone, existing patient yes/no, one-line symptom tag). No detailed PHI over plain SMS.
+- **P2 (Next Day / 720 min SLA)**: Routine booking, reschedule, insurance/billing -> Front-desk callback queue.
+
+## Prohibited Voicemail / SMS Fields
+full_ssn, full_medical_history, insurance_member_id_on_voicemail, raw_card_cvv
